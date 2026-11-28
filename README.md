@@ -128,6 +128,11 @@ function nixinit --description 'Add a dev environment from github:RashidIsmayilz
 
     nix flake init -t $repo#$template; or return
 
+    # Every environment gets direnv, even if its template has no .envrc
+    if not test -e .envrc
+        echo 'use flake' > .envrc
+    end
+
     if not git rev-parse --is-inside-work-tree &>/dev/null
         git init -q
         echo "Initialized git repo"
