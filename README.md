@@ -21,6 +21,7 @@ My reusable Nix dev environments. One repo that defines my toolchains (JDK, Mave
 | Name | Tools |
 |---|---|
 | `quarkus` | JDK 21, Maven, Quarkus CLI |
+| `cv-rocm` | Python + PyTorch (ROCm, AMD GPU), torchvision, EasyOCR, OpenCV, pypdfium2, python-docx, ReportLab, rocminfo, rocm-smi |
 
 ---
 
@@ -71,6 +72,19 @@ What a project receives from the template:
   };
 }
 ```
+
+## Computer vision on AMD GPUs (`cv-rocm`)
+
+```bash
+nixinit cv-rocm                     # in a project folder
+python -c 'import torch; print(torch.cuda.is_available(), torch.cuda.get_device_name(0))'
+```
+
+- PyTorch is the ROCm build from cache.nixos.org (no source build). torchvision and EasyOCR are rebuilt against it locally once (a few minutes).
+- ROCm runs on GPUs ROCm supports (RDNA2/3/4 and Instinct; tested on RX 9070 XT, gfx1201). The host only needs the `amdgpu` kernel driver; no ROCm install.
+- ROCm PyTorch shows the GPU as `cuda` – use `device="cuda"` as usual.
+- `HIP_VISIBLE_DEVICES` defaults to `0` so an integrated AMD GPU isn't picked by mistake.
+- First download is large (~6.5 GiB).
 
 ## Prerequisites
 
